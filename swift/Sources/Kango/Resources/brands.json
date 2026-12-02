@@ -2428,5 +2428,27 @@
   ],
   "checked": "2026-11-15",
   "name_en": "HMRC (UK tax authority)"
+ },
+ {
+  "id": "daiichilife",
+  "name": "第一生命",
+  "kind": "contract",
+  "words": [
+   "第一生命",
+   "dai-ichi life",
+   "daiichi life"
+  ],
+  "domains": [
+   "dai-ichi-life.co.jp",
+   "daiichilife.com",
+   "netbk.co.jp"
+  ],
+  "stems": [
+   "daiichilife",
+   "dai-ichi-life",
+   "daiichi-life"
+  ],
+  "checked": "2026-12-02",
+  "name_en": "Dai-ichi Life"
  }
 ]
