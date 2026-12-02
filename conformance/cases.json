@@ -573,6 +573,10 @@
     {"note": "見出し：見出しより前に文字がある時は、見出しとみなさない（赤）", "text": "お知らせ【楽天カード】Apple Pay に登録すると便利です https://www.rakuten-card.co.jp/", "level": "red", "codes": ["in_ledger", "not_in_ledger", "official"], "claimed": ["rakuten", "apple"], "hosts": ["www.rakuten-card.co.jp"]},
     {"note": "本物：ドコモの ahamo の公式の住所（青）", "text": "【ドコモ】ahamoのご案内 https://ahamo.com/", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["docomo"], "hosts": ["ahamo.com"]},
     {"note": "本物：Yahoo!ショッピングの注文確認に PayPay ポイントの名前（見出しの Yahoo! だけを名乗りとみなす・青）", "text": "【Yahoo!ショッピング】ご注文確認 獲得予定PayPayポイント：120ポイント https://order.shopping.yahoo.co.jp/", "ledger": ["yahoo", "paypay"], "level": "green", "codes": ["in_ledger", "official"], "claimed": ["yahoo"], "hosts": ["order.shopping.yahoo.co.jp"]},
-    {"note": "Google Meet の招待：会社を名乗らないが、公式の住所なので似せた住所にはしない（黄）", "text": "Google Meet の招待：https://meet.google.com/abc-defg-hij", "level": "amber", "codes": ["no_claim", "official"], "claimed": [], "hosts": ["meet.google.com"]}
+    {"note": "Google Meet の招待：会社を名乗らないが、公式の住所なので似せた住所にはしない（黄）", "text": "Google Meet の招待：https://meet.google.com/abc-defg-hij", "level": "amber", "codes": ["no_claim", "official"], "claimed": [], "hosts": ["meet.google.com"]},
+    {"note": "保険：第一生命を台帳に入れていて、公式の住所なら青", "text": "【第一生命】ご契約内容のお知らせ https://www.dai-ichi-life.co.jp/customer/", "ledger": ["daiichilife"], "level": "green", "codes": ["in_ledger", "official"], "claimed": ["daiichilife"], "hosts": ["www.dai-ichi-life.co.jp"]},
+    {"note": "保険：第一生命NEOBANK は住信SBIネット銀行（netbk.co.jp）の仕組みで届くので青", "text": "【第一生命NEOBANK】ポイント付与のお知らせ https://www.netbk.co.jp/contents/lineup/neobank/dlb/", "ledger": ["daiichilife"], "level": "green", "codes": ["in_ledger", "official"], "claimed": ["daiichilife"], "hosts": ["www.netbk.co.jp"]},
+    {"note": "保険：第一生命に似せた住所は赤（2026-11-25 フィッシング対策協議会の緊急情報の件名）", "text": "【第一生命】満期保険金のお受取り手続きが可能です https://daiichilife-jp.com/login", "ledger": ["daiichilife"], "level": "red", "codes": ["in_ledger", "mimic"], "claimed": ["daiichilife"], "hosts": ["daiichilife-jp.com"]},
+    {"note": "保険：別の会社（第一三共）の住所を、第一生命に似せた住所とみなさない（黄）", "text": "お薬の情報はこちら https://www.daiichisankyo.co.jp/", "level": "amber", "codes": ["no_claim", "unknown_domain"], "claimed": [], "hosts": ["www.daiichisankyo.co.jp"]}
   ]
 }
