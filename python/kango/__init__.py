@@ -169,6 +169,9 @@ def _heading(low: str) -> str:
     return t[:k + 1] if k > 0 else ""
 
 
+_TRAIL = ".,;!*|]}_~"
+
+
 def host_of(url: str) -> Optional[str]:
     """リンクの本当の行き先の住所（ホスト名）。ブラウザと同じ読み方をする：
     \\ は / と同じ・@ より前（利用者名とパスワード）は住所ではない・: の後ろは番号（ポート）・「。」は「.」と同じ。"""
@@ -177,8 +180,11 @@ def host_of(url: str) -> Optional[str]:
         return None
     h = m.group(1).rsplit("@", 1)[-1]
     h = h.split("]", 1)[0] + "]" if h.startswith("[") else h.split(":", 1)[0]
-    h = h.replace("。", ".").lower().rstrip(".")
-    return h or None
+    h = h.replace("。", ".").lower()
+    # 住所で終わるリンクのすぐ後ろの記号（「https://www.paypal.com, 」のカンマなど）は、文の区切り。住所に数えない
+    if m.end() == len(url) and not h.startswith("["):
+        h = h.rstrip(_TRAIL)
+    return h.rstrip(".") or None
 
 
 def _scan(text: str):

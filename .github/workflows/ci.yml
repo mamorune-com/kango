@@ -1,5 +1,10 @@
 name: ci
-on: [push, pull_request]
+# プルリクエストの作業枝では1回だけ動かす（push と pull_request の両方で動かすと、同じ確かめが2回になり、
+# 混んでいる Mac の順番待ちで片方が中断になる）。main に入った後は push で動かす。
+on:
+  push:
+    branches: [main]
+  pull_request:
 jobs:
   data:
     runs-on: ubuntu-latest

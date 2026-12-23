@@ -577,6 +577,19 @@
     {"note": "保険：第一生命を台帳に入れていて、公式の住所なら青", "text": "【第一生命】ご契約内容のお知らせ https://www.dai-ichi-life.co.jp/customer/", "ledger": ["daiichilife"], "level": "green", "codes": ["in_ledger", "official"], "claimed": ["daiichilife"], "hosts": ["www.dai-ichi-life.co.jp"]},
     {"note": "保険：第一生命NEOBANK は住信SBIネット銀行（netbk.co.jp）の仕組みで届くので青", "text": "【第一生命NEOBANK】ポイント付与のお知らせ https://www.netbk.co.jp/contents/lineup/neobank/dlb/", "ledger": ["daiichilife"], "level": "green", "codes": ["in_ledger", "official"], "claimed": ["daiichilife"], "hosts": ["www.netbk.co.jp"]},
     {"note": "保険：第一生命に似せた住所は赤（2026-11-25 フィッシング対策協議会の緊急情報の件名）", "text": "【第一生命】満期保険金のお受取り手続きが可能です https://daiichilife-jp.com/login", "ledger": ["daiichilife"], "level": "red", "codes": ["in_ledger", "mimic"], "claimed": ["daiichilife"], "hosts": ["daiichilife-jp.com"]},
-    {"note": "保険：別の会社（第一三共）の住所を、第一生命に似せた住所とみなさない（黄）", "text": "お薬の情報はこちら https://www.daiichisankyo.co.jp/", "level": "amber", "codes": ["no_claim", "unknown_domain"], "claimed": [], "hosts": ["www.daiichisankyo.co.jp"]}
+    {"note": "保険：別の会社（第一三共）の住所を、第一生命に似せた住所とみなさない（黄）", "text": "お薬の情報はこちら https://www.daiichisankyo.co.jp/", "level": "amber", "codes": ["no_claim", "unknown_domain"], "claimed": [], "hosts": ["www.daiichisankyo.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（,）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp, です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（;）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp; です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（!）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp! です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（*）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp* です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（|）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp| です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（]）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp] です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（}）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp} です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（_）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp_ です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号（~）は住所に数えない（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp~ です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号：全角の！も同じ。続いていても外す（青）", "text": "Amazonの公式サイトは https://www.amazon.co.jp！！ です", "level": "green", "codes": ["in_ledger", "official"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp"]},
+    {"note": "リンクのすぐ後ろの記号：偽の住所は、記号を外しても赤", "text": "Amazonの確認はこちら https://evil.example, です", "level": "red", "codes": ["in_ledger", "off_domain"], "claimed": ["amazon"], "hosts": ["evil.example"]},
+    {"note": "リンクの途中の記号：本物の住所のあとに記号で続けた偽の住所は赤のまま", "text": "Amazonの確認はこちら https://www.amazon.co.jp,evil.example/", "level": "red", "codes": ["in_ledger", "idn"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp,evil.example"]},
+    {"note": "リンクの途中の記号：/ の前の記号は外さない（赤のまま）", "text": "Amazonの確認はこちら https://www.amazon.co.jp,/login", "level": "red", "codes": ["in_ledger", "idn"], "claimed": ["amazon"], "hosts": ["www.amazon.co.jp,"]}
   ]
 }
