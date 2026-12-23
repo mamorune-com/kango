@@ -228,6 +228,9 @@ public enum Judge {
         return String(url[r])
     }
 
+    /// 住所のすぐ後ろに書かれる、文の区切りの記号（Python の _TRAIL と同じ）
+    static let trailing: Set<Unicode.Scalar> = [".", ",", ";", "!", "*", "|", "]", "}", "_", "~"]
+
     /// リンクの本当の行き先の住所（ホスト名）。ブラウザと同じ読み方をする：
     /// \ は / と同じ・@ より前（利用者名とパスワード）は住所ではない・: の後ろは番号（ポート）・「。」は「.」と同じ。
     public static func host(of url: String) -> String? {
@@ -244,6 +247,12 @@ public enum Judge {
         var view = String.UnicodeScalarView()
         for u in s { view.append(u == "。" ? "." : u) }
         var low = Array(String(view).lowercased().unicodeScalars)
+        // 住所で終わるリンクのすぐ後ろの記号（「https://www.paypal.com, 」のカンマなど）は、文の区切り。住所に数えない
+        let whole = NSRange(url.startIndex..., in: url)
+        let endsWithHost = authorityPattern.firstMatch(in: url, range: whole)?.range.length == whole.length
+        if endsWithHost, low.first != "[" {
+            while let u = low.last, trailing.contains(u) { low.removeLast() }
+        }
         while low.last == "." { low.removeLast() }
         var out = String.UnicodeScalarView()
         out.append(contentsOf: low)
